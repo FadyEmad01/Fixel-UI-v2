@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { type ResourcesSearchParams, resourcesHref } from "../lib/href";
+
 const chipClasses =
   "inline-flex shrink-0 items-center rounded-lg px-3 py-1 text-base font-medium tracking-wider capitalize transition-colors";
 
@@ -33,14 +35,14 @@ const chipClasses =
 export function CategoryFilter({
   categories,
   activeCategory,
-  counts,
-  total,
+  searchParams,
+  query,
   className,
 }: {
   categories: string[];
   activeCategory?: string;
-  counts: Record<string, number>;
-  total: number;
+  searchParams: ResourcesSearchParams;
+  query: string;
   className?: string;
 }) {
   if (categories.length === 0) return null;
@@ -56,7 +58,11 @@ export function CategoryFilter({
       <div className="scroll-fade-x scrollbar-none overflow-x-auto">
         <div className="flex w-max gap-2.5">
           <Link
-            href="/resources"
+            href={resourcesHref(searchParams, {
+              tag: undefined,
+              url: undefined,
+              q: query.trim() || undefined,
+            })}
             scroll={false}
             className={cn(
               chipClasses,
@@ -75,7 +81,11 @@ export function CategoryFilter({
             return (
               <Link
                 key={category}
-                href={`/resources?tag=${encodeURIComponent(category)}`}
+                href={resourcesHref(searchParams, {
+                  tag: category,
+                  url: undefined,
+                  q: query.trim() || undefined,
+                })}
                 scroll={false}
                 className={cn(
                   chipClasses,

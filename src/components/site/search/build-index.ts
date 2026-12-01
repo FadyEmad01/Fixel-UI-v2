@@ -42,7 +42,7 @@ export function buildSearchIndex(): SearchItem[] {
           "site",
           "link",
         ],
-        href: resourcesHref(undefined, resource.url),
+        href: resourcesHref({}, { url: resource.url }),
         externalUrl: resource.externalUrl,
         image: resource.image,
         icon: resource.icon,
