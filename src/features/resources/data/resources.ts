@@ -105,68 +105,6 @@ export const resources: ResourceSeed[] = [
       "Graphics & Rendering",
     ],
   },
-
-  // Animation Libraries & Resources
-  {
-    url: "https://motion.dev/",
-    categories: ["Animation"],
-  },
-  {
-    url: "https://gsap.com/",
-    categories: ["Animation"],
-  },
-  {
-    url: "https://animejs.com/",
-    categories: ["Animation"],
-  },
-  {
-    url: "https://madewithgsap.com/",
-    categories: ["Animation", "Learning"],
-  },
-  {
-    url: "https://annnimate.com/",
-    categories: ["UI Components", "Animation"],
-  },
-  {
-    url: "https://www.osmo.supply/",
-    categories: ["Design Resources", "Animation"],
-  },
-
-  // Learning
-  {
-    url: "https://blog.olivierlarose.com/",
-    categories: ["Learning", "Animation"],
-  },
-
-  // Tools & Utilities
-  {
-    url: "https://excalidraw.com/",
-    categories: ["Tools", "Whiteboarding"],
-  },
-  {
-    url: "https://www.reacthaiku.dev/",
-    categories: ["React Hooks & Utilities"],
-  },
-  {
-    url: "https://driverjs.com/",
-    categories: ["Product Tours", "Tools"],
-  },
-
-  // Developer Services & APIs
-  {
-    url: "https://coss.com/",
-    categories: ["APIs & SDKs"],
-  },
-  {
-    url: "https://resend.com/",
-    categories: ["Email", "APIs & SDKs"],
-  },
-  {
-    url: "https://better-auth.com/",
-    categories: ["Authentication"],
-  },
-
-  // UI Components & Design Systems
   {
     url: "https://tailark.com/",
     categories: ["UI Components", "UI Blocks"],
@@ -242,6 +180,150 @@ export const resources: ResourceSeed[] = [
     url: "https://glisse.kelvinzhang.com/",
     categories: ["UI Components", "Animation"],
   },
+  {
+    url: "https://dotui.org/",
+    categories: ["Design Systems"],
+  },
+  {
+    url: "https://www.cuedesign.space/",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://www.pinui.xyz/",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://www.tryelements.dev/",
+    categories: ["UI Components", "UI Blocks"],
+  },
+  {
+    url: "https://unstill.dev/",
+    categories: ["UI Components", "UI Blocks", "Animation"],
+  },
+  {
+    url: "https://soap-film-ui.vercel.app/gallery/",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://joshpuckett.me/pasito",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://dithercn.dev/",
+    categories: ["UI Components", "Design Systems"],
+  },
+  {
+    url: "https://browsable.dev/",
+    categories: ["UI Components", "Animation", "UI Blocks"],
+  },
+  {
+    url: "https://spell.sh/",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://bagui.pro/",
+    categories: ["UI Components"],
+  },
+  {
+    url: "https://ui.tripled.work/",
+    categories: ["UI Components", "Animation", "UI Blocks"],
+  },
+  {
+    url: "https://easyui.site/",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://paceui.com/",
+    categories: ["UI Components", "Animation", "UI Blocks"],
+  },
+  {
+    url: "https://devl.dev/",
+    categories: ["UI Components", "Animation", "UI Blocks"],
+  },
+  {
+    url: "https://uploadcn.dev/",
+    categories: ["UI Components",],
+  },
+  {
+    url: "https://www.beautifului.dev/",
+    categories: ["UI Components", "Animation" ,"AI & Agents"],
+  },
+  {
+    url: "https://sakuga-vfx.vercel.app/gallery/",
+    categories: ["UI Components", "Animation"],
+  },
+
+  // Animation Libraries & Resources
+  {
+    url: "https://motion.dev/",
+    categories: ["Animation"],
+  },
+  {
+    url: "https://gsap.com/",
+    categories: ["Animation"],
+  },
+  {
+    url: "https://animejs.com/",
+    categories: ["Animation"],
+  },
+  {
+    url: "https://madewithgsap.com/",
+    categories: ["Animation", "Learning"],
+  },
+  {
+    url: "https://annnimate.com/",
+    categories: ["UI Components", "Animation"],
+  },
+  {
+    url: "https://flipbook-foundry.pages.dev/",
+    categories: ["Animation"],
+  },
+  {
+    url: "https://www.osmo.supply/",
+    categories: ["Design Resources", "Animation"],
+  },
+
+  // Learning
+  {
+    url: "https://blog.olivierlarose.com/",
+    categories: ["Learning", "Animation"],
+  },
+
+  // Tools & Utilities
+  {
+    url: "https://excalidraw.com/",
+    categories: ["Tools", "Whiteboarding"],
+  },
+  {
+    url: "https://www.reacthaiku.dev/",
+    categories: ["React Hooks & Utilities"],
+  },
+  {
+    url: "https://driverjs.com/",
+    categories: ["Product Tours", "Tools"],
+  },
+  {
+    url: "https://openseo.so/",
+    categories: ["Developer Tools", "Tools"],
+  },
+  {
+    url: "https://shieldfont.org/",
+    categories: ["Tools"],
+  },
+
+  // Developer Services & APIs
+  {
+    url: "https://coss.com/",
+    categories: ["APIs & SDKs"],
+  },
+  {
+    url: "https://resend.com/",
+    categories: ["Email", "APIs & SDKs"],
+  },
+  {
+    url: "https://better-auth.com/",
+    categories: ["Authentication"],
+  },
 
   // Design Inspiration
   {
@@ -280,6 +362,42 @@ export const resources: ResourceSeed[] = [
     url: "https://www.awwwards.com/",
     categories: ["Design Inspiration", "Interaction Design"],
   },
+  {
+    url: "https://www.gallereee.com/",
+    categories: ["Design Inspiration"],
+  },
+  {
+    url: "https://www.dark.design/",
+    categories: ["Design Inspiration"],
+  },
+  {
+    url: "https://www.cta.gallery/",
+    categories: ["Design Inspiration"],
+  },
+  {
+    url: "https://www.holo.spot/",
+    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+  },
+  {
+    url: "https://ui-feed.dev/",
+    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+  },
+  {
+    url: "https://doppio.design/",
+    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+  },
+  {
+    url: "https://murmur.krispuckett.com/",
+    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+  },
+  {
+    url: "https://hazeglow.dev/",
+    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+  },
+  {
+    url: "https://liquidglassdesign.com/",
+    categories: ["Design Inspiration", "Interaction Design"],
+  },
 
   // Learning & Documentation
   {
@@ -293,6 +411,10 @@ export const resources: ResourceSeed[] = [
   {
     url: "https://vercel.com/design/guidelines",
     categories: ["Design Systems", "Learning"],
+  },
+  {
+    url: "https://devouringdetails.com/",
+    categories: ["Learning"],
   },
 
   // Graphics, Rendering & Shaders
@@ -321,6 +443,10 @@ export const resources: ResourceSeed[] = [
   {
     url: "https://isoglow.dev/",
     categories: ["AI Skills", "Graphics & Rendering", "Shaders & Effects"],
+  },
+  {
+    url: "https://misery.co/shaderpad/",
+    categories: ["Shaders & Effects"],
   },
 
   // Developer Tools & AI
