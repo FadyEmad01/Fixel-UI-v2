@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   // Serve PostHog under our own domain so ad blockers don't drop browser events.
   async rewrites() {
