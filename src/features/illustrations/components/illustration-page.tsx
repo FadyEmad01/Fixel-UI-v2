@@ -1,7 +1,6 @@
-import { Suspense } from "react";
-
-import { CatalogSkeleton } from "@/components/catalog-skeleton";
+﻿import { CatalogSkeleton } from "@/components/catalog-skeleton";
 import { getSiteUrl } from "@/lib/site";
+import { CatalogPage } from "@/shared/components/catalog/catalog-page";
 
 import {
   ILLUSTRATION_CATEGORIES,
@@ -33,23 +32,13 @@ interface IllustrationPageProps {
  */
 export function IllustrationPage({ searchParams }: IllustrationPageProps) {
   return (
-    <div className="flex flex-col">
-      <header className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-end">
-        <h1 className="font-heading text-5xl font-semibold leading-[1.1] tracking-tight chroma-text chroma-text-animate-once lg:text-7xl">
-          Illustrations
-        </h1>
-        <p className="max-w-sm text-muted-foreground">
-          Coded wireframe illustrations you can install and drop into any React
-          surface.
-        </p>
-      </header>
-
-      <hr className="my-6 border-primary/15" />
-
-      <Suspense fallback={<CatalogSkeleton chips search />}>
-        <IllustrationsCatalog searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <CatalogPage
+      title="Illustrations"
+      description="Coded wireframe illustrations you can install and drop into any React surface."
+      fallback={<CatalogSkeleton chips search />}
+    >
+      <IllustrationsCatalog searchParams={searchParams} />
+    </CatalogPage>
   );
 }
 

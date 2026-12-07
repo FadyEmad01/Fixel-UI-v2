@@ -1,6 +1,7 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 
 import { CatalogSkeleton } from "@/components/catalog-skeleton";
+import { CatalogPage } from "@/shared/components/catalog/catalog-page";
 
 import { paginateResources, resourceCatalog } from "../lib/catalog";
 import { ResourcesBrowser } from "./resources-browser";
@@ -40,38 +41,29 @@ interface ResourcesPageProps {
  */
 export function ResourcesPage({ searchParams }: ResourcesPageProps) {
   return (
-    <div className="flex flex-col">
-      <header className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-end">
-        <div className="flex gap-3 flex-row md:items-start md:justify-between">
-          <h1 className="font-heading text-5xl font-semibold leading-[1.1] tracking-tight chroma-text chroma-text-animate-once lg:text-7xl">
-            Resources
-          </h1>
-          <span className="text-my-secondary font-archivo md:text-2xl text-md text-nowrap tabular-nums">
-            [{" "}
-            <Suspense
-              fallback={
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-[1.1em] w-[2ch] animate-pulse rounded-sm bg-muted align-middle"
-                />
-              }
-            >
-              <ResourceCount searchParams={searchParams} />
-            </Suspense>{" "}
-            ]
-          </span>
-        </div>
-        <p className="max-w-sm text-muted-foreground">
-          Hand-picked sites, tools, and libraries worth keeping close.
-        </p>
-      </header>
-
-      <hr className="my-6 border-primary/15" />
-
-      <Suspense fallback={<CatalogSkeleton chips search icon />}>
-        <ResourcesCatalog searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <CatalogPage
+      title="Resources"
+      description="Hand-picked sites, tools, and libraries worth keeping close."
+      titleAccessory={
+        <span className="text-my-secondary font-archivo md:text-2xl text-md text-nowrap tabular-nums">
+          [{" "}
+          <Suspense
+            fallback={
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1.1em] w-[2ch] animate-pulse rounded-sm bg-muted align-middle"
+              />
+            }
+          >
+            <ResourceCount searchParams={searchParams} />
+          </Suspense>{" "}
+          ]
+        </span>
+      }
+      fallback={<CatalogSkeleton chips search icon />}
+    >
+      <ResourcesCatalog searchParams={searchParams} />
+    </CatalogPage>
   );
 }
 
