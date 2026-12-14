@@ -1,3 +1,4 @@
+import { allPosts } from "@/features/blog/lib/posts";
 import { allEasings } from "@/features/easings/data";
 import { easingsHref } from "@/features/easings/lib/href";
 import { ILLUSTRATION_CATEGORIES } from "@/features/illustrations/lib/categories";
@@ -87,6 +88,25 @@ export function buildSearchIndex(): SearchItem[] {
         ],
         href: easingsHref(easing.slug),
         points: easing.points,
+      }),
+    ),
+    ...allPosts().map(
+      (post): SearchItem => ({
+        id: `blog:${post.slug}`,
+        kind: "blog",
+        slug: post.slug,
+        title: post.title,
+        description: post.description,
+        label: "Blog",
+        keywords: [
+          post.slug,
+          ...post.tags,
+          "blog",
+          "post",
+          "article",
+          "markdown",
+        ],
+        href: post.href,
       }),
     ),
   ];

@@ -11,6 +11,7 @@ export const SEARCH_KINDS = [
   "resources",
   "illustrations",
   "easings",
+  "blog",
 ] as const satisfies readonly SearchKind[];
 
 /**

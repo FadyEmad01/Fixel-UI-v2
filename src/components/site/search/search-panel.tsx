@@ -25,6 +25,7 @@ const KIND_LABEL: Record<SearchKind, string> = {
   resources: "Resources",
   illustrations: "Illustrations",
   easings: "Easings",
+  blog: "Blog",
 };
 
 /**
@@ -271,7 +272,7 @@ export default function SearchPanel({
               spellCheck={false}
               placeholder={
                 scope === "all"
-                  ? "Search resources, illustrations, easings…"
+                  ? "Search resources, illustrations, easings, blogs…"
                   : `Search ${scope}…`
               }
               value={query}

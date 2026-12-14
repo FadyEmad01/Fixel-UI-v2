@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry/generate.mts && next dev",
-    "build": "pnpm registry:generate && pnpm registry:build && next build",
+    "dev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry/generate.mts && pnpm blog:generate && next dev",
+    "build": "pnpm registry:generate && pnpm blog:generate && pnpm registry:build && next build",
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
@@ -12,6 +12,7 @@
     "registry:generate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry/generate.mts",
     "registry:build": "shadcn build",
     "registry:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry/check.mts",
+    "blog:generate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/blog/generate.mts",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/features/resources/scripts/lib/ src/features/resources/lib/ scripts/registry/lib/ src/features/illustrations/lib/ src/components/site/search/"
   },
   "dependencies": {
@@ -31,6 +32,7 @@
     "cn": "^0.4.0",
     "date-fns": "^4.4.0",
     "embla-carousel-react": "^8.6.0",
+    "github-slugger": "^2.0.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.58.0",
     "motion": "^14.4.0",

@@ -1,0 +1,43 @@
+---
+title: "Post title"
+description: "One sentence that works as the card excerpt, the meta description, and the RSS summary."
+date: "2026-12-13"
+tags: "tag-one, tag-two"
+author: "Your Name"
+---
+
+Opening paragraph. Say what this post is about in the first two sentences —
+that is what shows up in the card grid and in search results.
+
+## First section
+
+Write in Markdown. Headings at level two and three become the table of contents
+on the left of the post page.
+
+<Callout type="tip" title="Tip">
+
+Callouts, steps, tables, and fenced code blocks are all available. See
+`writing-with-mdx.mdx` for the full tour.
+
+</Callout>
+
+## Second section
+
+- Keep paragraphs short.
+- Use lists for sequences.
+- Link to other posts with relative URLs like `/blog/welcome-to-fixel-ui`.
+
+> A blockquote for the line you want to stand out.
+
+## Frontmatter reference
+
+| Field | Required | Notes |
+| :-- | :-- | :-- |
+| `title` | Yes | Shown as the heading and in the browser tab |
+| `description` | Yes | Card excerpt, meta description, RSS summary |
+| `date` | Yes | `YYYY-MM-DD`. Posts sort newest first |
+| `tags` | No | Comma-separated, e.g. `tags: mdx, writing` |
+| `author` | No | Shown in the post header |
+| `draft` | No | `draft: true` keeps the post out of the site |
+
+Files starting with `_` (like this template) are ignored by the generator.

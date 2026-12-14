@@ -1,0 +1,46 @@
+---
+title: "Welcome to the Fixel UI blog"
+description: "Why this blog exists, what to expect from it, and how the posts themselves are written."
+date: "2026-12-10"
+tags: "meta, mdx"
+author: "Fady Emad"
+---
+
+Welcome to the Fixel UI blog. This is where we write down the thinking behind the
+illustrations, the registry, and the site itself — the stuff that does not fit in a
+README or a commit message.
+
+## What you will find here
+
+- **Design notes** — how a wireframe illustration is composed, and why it looks the way it does.
+- **Build notes** — how the registry, the search index, and the docs pipeline work under the hood.
+- **Release notes** — what shipped, and what changed for consumers of the registry.
+
+## How posts are written
+
+Every post is a single Markdown file with frontmatter, dropped into `content/blog/`.
+The site picks it up on the next build — no database, no CMS, no admin panel.
+
+```bash
+# 1. Copy the template
+cp content/blog/_template.mdx content/blog/my-post.mdx
+
+# 2. Edit the frontmatter and write
+# 3. Run the dev server (or build) — the post appears at /blog/my-post
+pnpm dev
+```
+
+<Callout type="tip" title="Markdown, not a database">
+
+Posts are plain `.mdx` files in git. Review them in pull requests, blame them in
+history, and roll them back like any other code.
+
+</Callout>
+
+## What is next
+
+The next post walks through the MDX pipeline itself — prose styles, callouts,
+steps, and syntax highlighting — so you can see exactly what an author gets for
+free.
+
+Thanks for reading. If you spot something worth fixing, the repository is open.

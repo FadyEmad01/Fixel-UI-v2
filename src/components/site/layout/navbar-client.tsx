@@ -83,6 +83,7 @@ const NAV_LINKS: NavLink[] = [
   { title: "Resources", href: "/resources" },
   { title: "Illustration", href: "/illustration" },
   { title: "Easing", href: "/easing" },
+  { title: "Blog", href: "/blog" },
 ];
 
 const CONTACT = {

@@ -19,6 +19,7 @@ const CTA: Record<SearchItem["kind"], string> = {
   resources: "Open in resources",
   illustrations: "Open in illustrations",
   easings: "Open in easings",
+  blog: "Read the blog",
 };
 
 /**

@@ -40,7 +40,7 @@ export default function NotFound() {
         </Button>
         <Button
           asChild
-          className="bg-neutral-200/70 font-archivo text-black hover:bg-neutral-200/90 dark:bg-neutral-800/70 dark:text-white dark:hover:bg-neutral-800/90"
+          className="bg-my-primary font-archivo text-black hover:bg-my-primary/80 dark:bg-my-primary dark:text-white dark:hover:bg-my-primary/90"
         >
           <Link href="/">Go home</Link>
         </Button>

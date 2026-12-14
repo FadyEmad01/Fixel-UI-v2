@@ -10,6 +10,7 @@ const NAVIGATION = [
   { label: "Illustrations", href: "/illustration" },
   { label: "Easing", href: "/easing" },
   { label: "Resources", href: "/resources" },
+  { label: "Blog", href: "/blog" },
 ] as const;
 
 const SOCIAL_LINKS = [

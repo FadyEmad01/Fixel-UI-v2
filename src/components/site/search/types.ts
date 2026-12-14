@@ -10,7 +10,7 @@ import type { CubicBezierPoints } from "@/features/easings/lib/types";
  * into the browser.
  */
 
-export type SearchKind = "resources" | "illustrations" | "easings";
+export type SearchKind = "resources" | "illustrations" | "easings" | "blog";
 
 /** `all` searches every catalog; a kind narrows the list to one. */
 export type SearchScope = "all" | SearchKind;

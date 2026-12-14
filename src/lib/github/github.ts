@@ -8,6 +8,9 @@ export async function getGithubStars(
   username: string,
   repo: string,
 ): Promise<number> {
+  // The navbar reads this during prerender; without a cache entry Next treats
+  // the fetch as runtime data and blocks the static shell (every route).
+  "use cache";
   try {
     const response = await fetch(
       `https://api.github.com/repos/${username}/${repo}`,

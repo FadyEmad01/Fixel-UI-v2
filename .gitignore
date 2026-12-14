@@ -24,6 +24,7 @@
 /public/r
 /src/features/illustrations/generated
 /src/features/components/generated
+/src/features/blog/generated
 
 # misc
 .DS_Store
