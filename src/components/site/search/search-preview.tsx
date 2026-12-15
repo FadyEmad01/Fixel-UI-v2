@@ -46,26 +46,28 @@ export function SearchPreview({
       aria-label={`${CTA[item.kind]}: ${item.title}`}
       className="group block min-w-0 rounded-xl focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
-      <div
-        className={cn(
-          "relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-muted",
-          item.kind !== "resources" && "p-6",
-        )}
-      >
-        <PreviewMedia item={item} />
+      {item.kind !== "blog" ? (
+        <div
+          className={cn(
+            "relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-muted",
+            item.kind !== "resources" && "p-6",
+          )}
+        >
+          <PreviewMedia item={item} />
 
-        {item.kind === "resources" && item.isNew ? (
-          <span className="absolute right-2 top-2 rounded-sm bg-my-secondary px-1.5 py-0.5 font-archivo text-[10px] font-medium capitalize text-white">
-            New Drop
-          </span>
-        ) : null}
+          {item.kind === "resources" && item.isNew ? (
+            <span className="absolute right-2 top-2 rounded-sm bg-my-secondary px-1.5 py-0.5 font-archivo text-[10px] font-medium capitalize text-white">
+              New Drop
+            </span>
+          ) : null}
 
-        {item.kind === "illustrations" ? (
-          <span className="absolute right-2 top-2 rounded-md bg-background/85 px-2 py-1 font-archivo text-[10px] text-muted-foreground backdrop-blur">
-            {item.label}
-          </span>
-        ) : null}
-      </div>
+          {item.kind === "illustrations" ? (
+            <span className="absolute right-2 top-2 rounded-md bg-background/85 px-2 py-1 font-archivo text-[10px] text-muted-foreground backdrop-blur">
+              {item.label}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-3 min-w-0 px-0.5">
         <div className="flex items-center gap-1.5">
@@ -100,6 +102,8 @@ export function SearchPreview({
 
 /** Catalog art, switched on kind only — never on the catalog's data shape. */
 function PreviewMedia({ item }: { item: SearchItem }) {
+  if (item.kind === "blog") return null;
+
   if (item.kind === "resources") {
     return (
       <ResourceImage
