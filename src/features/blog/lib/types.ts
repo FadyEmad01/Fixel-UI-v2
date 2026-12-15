@@ -25,6 +25,10 @@ export interface PostMeta {
   headings: TocHeading[];
   readingMinutes: number;
   href: string;
+  /** Optional hero video (`frontmatter: video:`), played in place of the poster. */
+  video?: string;
+  /** Optional hero poster image (`frontmatter: poster:`); defaults to the site OG image. */
+  poster?: string;
 }
 
 /** A post plus its body (frontmatter stripped), for the detail page and `/md`. */

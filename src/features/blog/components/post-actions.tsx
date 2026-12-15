@@ -66,7 +66,7 @@ export function PostActions({
           )}
           {copied ? "Copied" : "Copy Page"}
         </Button>
-        <Separator orientation="vertical" className="z-10 -mx-px h-4" />
+        <Separator orientation="vertical" className="z-10 -mx-px h-7" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button

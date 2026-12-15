@@ -34,9 +34,11 @@ export function Step({
 }) {
   return (
     <li className={cn("relative ps-8 [counter-increment:step]", className)}>
+      {/* -start must centre the 1.5rem circle on the ol's border line:
+          1.5rem padding (ps-6) + half the circle (0.75rem) = 2.25rem. */}
       <span
         aria-hidden="true"
-        className="before:content-[counter(step)] absolute -start-[1.85rem] top-0 flex size-6 items-center justify-center rounded-full border bg-background text-xs font-medium text-muted-foreground"
+        className="before:content-[counter(step)] absolute -start-[2.25rem] top-0 flex size-6 items-center justify-center rounded-full border bg-background text-xs font-medium text-muted-foreground"
       />
       {title ? (
         <p className="mt-0.5 mb-1 font-medium text-foreground">{title}</p>

@@ -1,0 +1,94 @@
+---
+title: "Writing with MDX: prose, callouts, and code"
+description: "A tour of the authoring blocks every Fixel UI post gets for free — Callout, Steps, tables, and Shiki-highlighted code."
+date: "2026-12-12"
+tags: "mdx, writing"
+author: "Fady Emad"
+---
+
+Posts on this blog are MDX, which means Markdown plus a small set of React
+components you can drop straight into the text. This post shows each one.
+
+## Prose
+
+Headings, paragraphs, lists, tables, and blockquotes are styled by the shared
+MDX component map — the same one the docs use. GFM tables and task lists work
+out of the box:
+
+| Block | Where it lives | What it does |
+| :-- | :-- | :-- |
+| Prose elements | `src/shared/components/mdx/mdx-components-map.tsx` | Typography and spacing |
+| Callout | `src/shared/components/mdx/callout.tsx` | Info, tip, and warning boxes |
+| Steps | `src/shared/components/mdx/steps.tsx` | Numbered walkthroughs |
+| Code blocks | `src/shared/components/code-block/` | Shiki highlighting + copy button |
+
+- [x] Tables render with scrollable wrappers
+- [x] Task lists render with checkboxes
+- [ ] Your post, here
+
+## Callouts
+
+<Callout type="info" title="Information">
+
+Use `info` for supporting context. It can contain **bold text**, `inline code`,
+and [links](/blog).
+
+</Callout>
+
+<Callout type="tip" title="Helpful tip">
+
+Use `tip` for the thing that saves the reader time.
+
+</Callout>
+
+<Callout type="warning" title="Warning">
+
+Use `warning` for the thing that saves the reader from a mistake.
+
+</Callout>
+
+## Steps
+
+<Steps>
+
+<Step title="Write the file">
+
+Create `content/blog/my-post.mdx` from the template and fill in the frontmatter.
+
+</Step>
+
+<Step title="Write the post">
+
+Use Markdown for prose and the blocks above for structure. Fenced code is
+highlighted with Shiki in both light and dark mode.
+
+</Step>
+
+<Step title="Ship it">
+
+Commit the file. The generator runs on `pnpm dev` and `pnpm build`, so the post
+is live at `/blog/my-post` with no extra steps.
+
+</Step>
+
+</Steps>
+
+## Code
+
+Inline `pnpm dev` looks different from a fenced block. Fenced code gets a copy
+button and a scroll viewport:
+
+```tsx
+export function Greeting({ name }: { name: string }) {
+  return <strong>Hello, {name}!</strong>;
+}
+```
+
+```bash
+pnpm blog:generate   # refresh the post index by hand
+pnpm dev             # or just start the dev server
+```
+
+That is the whole authoring surface. Everything else — the table of contents,
+the previous/next navigation, the RSS feed, and the search index — is derived
+from the file itself.

@@ -201,7 +201,7 @@ export default function SearchPanel({
           </span>
 
           {item.isNew ? (
-            <span className="shrink-0 rounded-sm bg-my-secondary px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-white">
+            <span className="shrink-0 rounded-sm bg-my-secondary px-1.5 py-0.5 font-archivo text-[10px] font-medium capitalize text-white">
               New
             </span>
           ) : null}
