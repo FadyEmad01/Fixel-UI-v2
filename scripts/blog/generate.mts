@@ -15,8 +15,8 @@ import GithubSlugger from "github-slugger";
  *   posts.json — frontmatter, headings, reading time, and the body without
  *                frontmatter. This is what the list page, the post metadata,
  *                the `/md` route, the RSS feed, and the search index read.
- *   docs.ts    — a `dynamic()` import map, one literal import per post, so a
- *                post page ships only its own MDX instead of every post.
+ *   docs.ts    — a `dynamic()` import map to generated MDX bodies with
+ *                frontmatter removed, one literal import per post.
  *
  * Runs automatically as part of `pnpm dev` and `pnpm build`, so adding a post
  * is just dropping a file into `content/blog/`. Files starting with `_` (the
@@ -26,6 +26,7 @@ import GithubSlugger from "github-slugger";
 const cwd = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CONTENT_DIR = join(cwd, "content", "blog");
 const GENERATED_DIR = join(cwd, "src", "features", "blog", "generated");
+const GENERATED_POSTS_DIR = join(GENERATED_DIR, "posts");
 
 type TocHeading = { id: string; label: string; depth: number };
 
@@ -196,6 +197,7 @@ posts.sort(
 
 await rm(GENERATED_DIR, { recursive: true, force: true });
 await mkdir(GENERATED_DIR, { recursive: true });
+await mkdir(GENERATED_POSTS_DIR, { recursive: true });
 
 await writeFile(
   join(GENERATED_DIR, "posts.json"),
@@ -203,10 +205,18 @@ await writeFile(
   "utf8",
 );
 
+for (const post of posts) {
+  await writeFile(
+    join(GENERATED_POSTS_DIR, `${post.slug}.mdx`),
+    `${post.body}\n`,
+    "utf8",
+  );
+}
+
 const entries = posts
   .map(
     (post) =>
-      `  ${JSON.stringify(post.slug)}: dynamic(() => import("../../../../content/blog/${post.slug}.mdx")),`,
+      `  ${JSON.stringify(post.slug)}: dynamic(() => import("./posts/${post.slug}.mdx")),`,
   )
   .join("\n");
 
