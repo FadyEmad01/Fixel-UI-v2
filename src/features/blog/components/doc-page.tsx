@@ -70,7 +70,7 @@ function useActiveAnchor(items: NavigationItem[]): string | undefined {
           hrefs.length > 1 &&
           window.scrollY > 0 &&
           window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 4
+          document.documentElement.scrollHeight - 4
         ) {
           current = hrefs[hrefs.length - 1];
         }
@@ -171,9 +171,8 @@ export function HeroSection({
       <div className="flex items-center justify-between gap-4">
         <h1
           ref={textRef}
-          className={`leading-[1.15] font-heading text-3xl lg:text-4xl font-medium tracking-tight chroma-text chroma-text-animate ${
-            isInView ? "chroma-text-animate-once" : ""
-          }`}
+          className={`leading-[1.15] font-heading text-3xl lg:text-4xl font-medium tracking-tight chroma-text chroma-text-animate ${isInView ? "chroma-text-animate-once" : ""
+            }`}
         >
           {title}
         </h1>

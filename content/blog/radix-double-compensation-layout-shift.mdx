@@ -1,0 +1,213 @@
+---
+title: "The modal opens and the page jumps: Radix's double-compensation layout shift"
+description: "Why Radix injects margin-right onto <body> the moment a dialog opens, how to catch it with Chrome's Layout Shift Regions, and the three CSS fixes — verified against react-remove-scroll's source."
+date: "2026-12-16"
+tags: "css, radix, performance"
+author: "Fady Emad"
+poster: "/blog/radix-double-compensation-layout-shift/layout-shift-regions.jpg"
+---
+
+You know the feeling: the page is perfectly still, you open a modal, a drawer,
+or a dropdown — and the whole layout slides a few pixels to the left. Nobody
+moved anything. It just… shifted.
+
+This is the **double-compensation layout shift**, and if you ship a shadcn/ui
+app on Tailwind v4, there is a good chance you have it right now.
+
+![A modal opening while the page behind it shifts, highlighted the way DevTools marks layout shifts](/blog/radix-double-compensation-layout-shift/layout-shift-regions.jpg)
+
+## Catch it first: Layout Shift Regions in DevTools
+
+Before you fix anything, prove the problem exists. Chrome DevTools can show
+you every element that moves:
+
+<Steps>
+
+<Step title="Turn on Layout Shift Regions">
+
+Press <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs">Cmd/Ctrl + Shift + P</kbd>,
+type "Rendering", and turn on **Layout Shift Regions**.
+
+</Step>
+
+<Step title="Open an overlay">
+
+Open a modal, a drawer, or a dropdown and watch the page.
+
+</Step>
+
+<Step title="Read the blue">
+
+Every element that moves gets a blue highlight. You will probably find more
+shifts than you expected.
+
+</Step>
+
+</Steps>
+
+<Callout type="tip" title="Bonus tip">
+
+It's a good habit to run Layout Shift Regions before shipping any UI change.
+The shifts you can't see are the ones dragging your CLS score down.
+
+</Callout>
+
+## Why it happens: two compensations for one scrollbar
+
+When a Radix UI overlay opens, it locks page scroll through
+`react-remove-scroll`, which injects styles like these (straight from
+`react-remove-scroll-bar@2.3.8`):
+
+```css
+body[data-scroll-locked] {
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+  position: relative !important;
+  padding-right: 0px;
+  margin-right: 15px !important; /* gap = innerWidth − clientWidth */
+}
+body[data-scroll-locked] {
+  --removed-body-scroll-bar-size: 15px;
+}
+```
+
+The `margin-right` is meant to replace the scrollbar that just disappeared, so
+the content does not jump — a reasonable compensation **on its own**.
+
+But you already did the same job yourself:
+
+```css
+html {
+  scrollbar-gutter: stable;
+}
+```
+
+The gutter reserves that exact space *before* anything opens. So when the lock
+fires, the space is paid for **twice**: the gutter keeps its reservation, and
+`react-remove-scroll` adds another ~15px of `margin-right` on top. The content
+column narrows by the scrollbar width a second time — that is the jump.
+
+![Two pages: the scrollbar gutter already reserves space, then an extra injected strip pushes the content again](/images/double-compensation.png)
+
+```svg
+<svg viewBox="0 0 640 235" role="img" aria-label="Diagram: the content column ends at the dashed line. Before the modal the gutter reserves space; with the bug an injected margin squeezes the content 15 pixels further left; with the fix the content reaches the line again." className="my-7 h-auto w-full">
+  <g className="text-muted-foreground" fill="currentColor" fontFamily="inherit">
+    <text x="4" y="50" fontSize="12">Before the modal</text>
+    <text x="4" y="120" fontSize="12">Modal open — double shift</text>
+    <text x="4" y="190" fontSize="12">With the fix</text>
+  </g>
+
+  {/* Where the content column should end */}
+  <line x1="570" y1="26" x2="570" y2="208" stroke="currentColor" strokeOpacity="0.25" strokeDasharray="4 4" />
+
+  {/* Before: content + gutter */}
+  <rect x="140" y="32" width="430" height="32" rx="4" fill="currentColor" opacity="0.1" />
+  <rect x="570" y="32" width="16" height="32" fill="currentColor" opacity="0.35" />
+
+  {/* Bug: content squeezed by the injected margin, gutter still reserved */}
+  <rect x="140" y="102" width="414" height="32" rx="4" fill="currentColor" opacity="0.1" />
+  <rect x="554" y="102" width="16" height="32" fill="#3b82f6" opacity="0.5" />
+  <rect x="570" y="102" width="16" height="32" fill="currentColor" opacity="0.35" />
+
+  {/* Fix: same as before */}
+  <rect x="140" y="172" width="430" height="32" rx="4" fill="currentColor" opacity="0.1" />
+  <rect x="570" y="172" width="16" height="32" fill="currentColor" opacity="0.35" />
+
+  {/* Legend */}
+  <rect x="140" y="216" width="12" height="12" rx="2" fill="#3b82f6" opacity="0.5" />
+  <g className="text-muted-foreground" fill="currentColor" fontSize="11">
+    <text x="158" y="226">injected margin-right</text>
+  </g>
+  <rect x="300" y="216" width="12" height="12" rx="2" fill="currentColor" opacity="0.35" />
+  <g className="text-muted-foreground" fill="currentColor" fontSize="11">
+    <text x="318" y="226">scrollbar-gutter: stable</text>
+  </g>
+</svg>
+```
+
+On overlay-scrollbar systems (macOS by default) the measured gap is `0px`, so
+the bug never shows. On classic scrollbars — most Windows and Linux setups —
+it shows up every single time. That is why QA on one platform misses it.
+
+## Fix 1: Disable react-remove-scroll's compensation (recommended)
+
+Keep `scrollbar-gutter: stable` on your `<html>` element, and tell the scroll
+lock to stop adding extra padding/margin to `body`:
+
+```css
+/* In your globals.css */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Override Radix UI's react-remove-scroll layout compensation */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+```
+
+The `html body[data-scroll-locked]` selector gives you higher specificity than
+the inline styles Radix injects, without needing extra wrappers — and the
+injected `padding-right` (whatever `body`'s `margin-right` was at measure time)
+is neutralised too.
+
+## Fix 2: Why `scrollbar-gutter: stable` might fail on its own
+
+If you applied `scrollbar-gutter: stable` and it didn't reserve space at all
+before Radix even opened, check two things:
+
+- **Wrong element.** `scrollbar-gutter: stable` must be on the `<html>`
+  (`:root`) element, not `<body>`.
+- **Hidden overflow conflict.** If `html` or `body` has `overflow: hidden` or
+  `overflow-x: hidden`, browsers ignore `scrollbar-gutter: stable` on the
+  viewport. Use `overflow-x: clip` instead:
+
+```css
+html {
+  scrollbar-gutter: stable;
+  overflow-x: clip; /* Safe alternative to overflow-x: hidden */
+}
+```
+
+## Fix 3: Fix fixed/sticky headers shifting
+
+If your main page stays still but a fixed navbar still jumps to the right when
+a Radix Dialog or Select opens, neutralise the compensation on the header too:
+
+```css
+header[data-scroll-locked],
+.fixed {
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+```
+
+(Or, if you don't want `!important` globally, add the `right-0 left-0` classes
+instead of `w-screen` to your fixed navbar so it stretches cleanly between
+viewport edges.)
+
+## How we fixed it in Fixel UI
+
+This site already had half of the answer — `scrollbar-gutter: stable` on
+`<html>` and the `margin-right` override — but the injected `padding-right`
+was still live, so we completed the rule with `padding-right: 0 !important`.
+
+Two details worth stealing from our homework:
+
+- Read the library's source. The injected block above is copied from
+  `react-remove-scroll-bar@2.3.8` in our lockfile — guessing what an overlay
+  library does is how you end up with half-fixes.
+- Our floating navbar is anchored with `left-1/2` and a transform, not
+  `right: 0`, so body padding can never move it — Fix 3 wasn't needed here.
+  Check *how* your fixed elements are anchored before spraying `!important`
+  over every `.fixed` element on the page.
+
+## Ship it with the blue turned on
+
+The double compensation is invisible until you look for it, and cheap to fix
+once you do. Turn on Layout Shift Regions, open every overlay you ship, and if
+anything turns blue — you know where to go.
+
+Happy shipping.
