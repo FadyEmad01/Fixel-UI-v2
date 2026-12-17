@@ -62,6 +62,8 @@ const languageAliases: Record<string, SupportedLanguage> = {
   cts: "ts",
   markdown: "mdx",
   md: "mdx",
+  svg: "html",
+  xml: "html",
 };
 
 /** Is `lang` a language we can highlight? */
@@ -117,7 +119,6 @@ export async function highlight(
   "use cache";
 
   const resolved = resolveLanguage(lang);
-  console.log("[highlight] lang=", lang, "resolved=", resolved);
   if (!resolved) return null;
 
   try {
@@ -127,10 +128,8 @@ export async function highlight(
       themes: { light: LIGHT_THEME, dark: DARK_THEME },
       defaultColor: false,
     });
-    console.log("[highlight] html ok, len=", html.length);
     return html;
-  } catch (e) {
-    console.error("[highlight] err", e);
+  } catch {
     return null;
   }
 }

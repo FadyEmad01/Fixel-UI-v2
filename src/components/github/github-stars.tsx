@@ -1,7 +1,6 @@
 import Link from "next/link";
-
-import { GithubIcon } from "@/components/icons/github-icon";
 import GithubStarsCount from "@/components/github/github-stars-count";
+import { GithubIcon } from "@/components/icons/github-icon";
 
 type GithubStarsProps = {
   username: string;

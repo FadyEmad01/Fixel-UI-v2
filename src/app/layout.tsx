@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { Archivo, Geist, Geist_Mono, Inter } from "next/font/google";
 import "../styles/globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import { Suspense } from "react";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { getSiteUrl, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme/theme-provider";
 
 const archivoHeading = Archivo({
   subsets: ["latin"],

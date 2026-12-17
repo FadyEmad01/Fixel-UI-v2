@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
-import { useTheme } from "next-themes";
+import { Laptop, Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
-import { Sun, Moon, Laptop } from "lucide-react";
+import { useTheme } from "next-themes";
+import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const themes = [

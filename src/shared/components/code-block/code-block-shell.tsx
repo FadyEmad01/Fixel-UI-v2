@@ -135,9 +135,7 @@ export function CodeBlockShell({
         )
       )}
       <div className={cn("p-1 bg-my-primary/70", title && "pt-0")}>
-        <div className="overflow-hidden rounded-lg bg-my-bg">
-          {viewport}
-        </div>
+        <div className="overflow-hidden rounded-lg bg-my-bg">{viewport}</div>
       </div>
     </figure>
   );

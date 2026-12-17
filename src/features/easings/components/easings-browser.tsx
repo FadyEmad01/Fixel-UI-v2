@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useRef } from "react";
 
 import { easingsHref } from "../lib/href";
-import { EasingCard } from "./easing-card";
 import type { EasingSheetItem } from "../lib/types";
+import { EasingCard } from "./easing-card";
 import { EasingSheet } from "./easing-sheet";
 
 export function EasingsBrowser({

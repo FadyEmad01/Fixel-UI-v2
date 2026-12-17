@@ -6,7 +6,7 @@ export const easings: Easing[] = [
     name: "Swift Out",
     description: "A crisp, snappy cubic bezier with a quick exit.",
     points: [0.76, 0, 0.24, 1],
-  }
+  },
 ];
 
 export function getEasing(slug: string): Easing | undefined {

@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { cn } from "cn";
+import type * as React from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 
 function Drawer({

@@ -1,8 +1,8 @@
-import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 import { ChevronDownIcon } from "lucide-react";
+import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
+import type * as React from "react";
 
 function NavigationMenu({
   className,

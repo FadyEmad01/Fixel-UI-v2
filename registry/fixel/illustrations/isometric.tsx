@@ -1,8 +1,8 @@
 "use client";
 
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useId } from "react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const ease = [0.76, 0, 0.24, 1] as const;

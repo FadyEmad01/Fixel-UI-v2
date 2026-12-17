@@ -128,11 +128,10 @@
 //   )
 // })
 
-
 "use client";
 
-import { memo, useEffect, useRef } from "react";
 import { motion } from "motion/react";
+import { memo, useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -154,7 +153,7 @@ export type LineNavProps = {
   scrollActiveIntoView?: boolean;
   onItemClick?: (
     item: LineNavItem,
-    event: React.MouseEvent<HTMLAnchorElement>
+    event: React.MouseEvent<HTMLAnchorElement>,
   ) => void;
 };
 
@@ -175,10 +174,7 @@ export function LineNav({
 
   return (
     <nav
-      className={cn(
-        "flex w-full min-w-0 flex-col gap-2 py-5.25",
-        className
-      )}
+      className={cn("flex w-full min-w-0 flex-col gap-2 py-5.25", className)}
       style={
         {
           "--line-nav-width": `${lineVariants.normal.width}px`,

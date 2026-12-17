@@ -26,14 +26,17 @@ import { replaceUrl } from "@/shared/lib/history-url";
  * barrel (59 live previews) and has no business in every page's bundle. It is
  * prefetched on hover/focus of the toggle, and mounted on first open.
  */
-const SearchPanel = dynamic(() => import("@/components/site/search/search-panel"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center font-archivo text-sm text-black/40 dark:text-white/40">
-      Preparing search…
-    </div>
-  ),
-});
+const SearchPanel = dynamic(
+  () => import("@/components/site/search/search-panel"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full items-center justify-center font-archivo text-sm text-black/40 dark:text-white/40">
+        Preparing search…
+      </div>
+    ),
+  },
+);
 
 function prefetchSearchPanel() {
   void import("@/components/site/search/search-panel");
@@ -269,7 +272,6 @@ function NavbarLogo({ isScrolled, hasMounted }: NavbarLogoProps) {
     <div className="pointer-events-none absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center">
       <AnimatePresence mode="wait" initial={false}>
         {!isScrolled ? (
-
           <motion.span
             key="text-logo"
             initial={hasMounted ? logoAnimation.initial : false}
@@ -278,12 +280,15 @@ function NavbarLogo({ isScrolled, hasMounted }: NavbarLogoProps) {
             transition={logoAnimation.transition}
             className="block whitespace-nowrap font-archivo text-[18px] font-medium tracking-[-0.03em]"
           >
-            <Link href="/" aria-label="Fixel UI home page" className="pointer-events-auto">
+            <Link
+              href="/"
+              aria-label="Fixel UI home page"
+              className="pointer-events-auto"
+            >
               Fixel UI
             </Link>
           </motion.span>
         ) : (
-
           <motion.div
             key="image-logo"
             initial={hasMounted ? logoAnimation.initial : false}
@@ -292,7 +297,11 @@ function NavbarLogo({ isScrolled, hasMounted }: NavbarLogoProps) {
             transition={logoAnimation.transition}
             className="relative size-6"
           >
-            <Link href="/" aria-label="Fixel UI home page" className="pointer-events-auto">
+            <Link
+              href="/"
+              aria-label="Fixel UI home page"
+              className="pointer-events-auto"
+            >
               <Image
                 src="/logo.svg"
                 alt="Fixel UI"
@@ -374,10 +383,11 @@ function PanelCard({ scrollable = false, children }: PanelCardProps) {
   return (
     <div className="min-h-0 flex-1">
       <div
-        className={`flex h-full min-h-0 flex-col rounded-lg bg-my-primary/70 px-4 pt-10 pb-4 text-black sm:px-6 sm:pt-14 dark:bg-muted/80 dark:text-white ${scrollable
-          ? "overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-          : ""
-          }`}
+        className={`flex h-full min-h-0 flex-col rounded-lg bg-my-primary/70 px-4 pt-10 pb-4 text-black sm:px-6 sm:pt-14 dark:bg-muted/80 dark:text-white ${
+          scrollable
+            ? "overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            : ""
+        }`}
       >
         {children}
       </div>
@@ -511,8 +521,9 @@ function PanelShell({
       initial="closed"
       onAnimationStart={onAnimStart}
       onAnimationComplete={onAnimComplete}
-      className={`absolute top-[48px] left-0 z-10 flex h-[calc(100svh-80px)] w-full flex-col gap-2 backdrop-blur-[20px] rounded-lg ${isOpen && !disabled ? "" : "pointer-events-none"
-        }`}
+      className={`absolute top-[48px] left-0 z-10 flex h-[calc(100svh-80px)] w-full flex-col gap-2 backdrop-blur-[20px] rounded-lg ${
+        isOpen && !disabled ? "" : "pointer-events-none"
+      }`}
       aria-hidden={!isOpen}
     >
       {children}
@@ -677,13 +688,7 @@ export default function NavbarClient({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [
-    activePanel,
-    closePanel,
-    isAnimating,
-    lock,
-    releaseOpenSheet,
-  ]);
+  }, [activePanel, closePanel, isAnimating, lock, releaseOpenSheet]);
 
   const handleMenuClick = () => {
     if (isAnimating) return;

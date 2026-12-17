@@ -70,6 +70,7 @@ const MenuIcon = forwardRef<MenuIconHandle, MenuIconProps>(
       [controls, onMouseLeave],
     );
     return (
+      // biome-ignore lint/a11y/noStaticElementInteractions: hover only drives the decorative animation
       <div
         className={cn(className)}
         onMouseEnter={handleMouseEnter}
@@ -77,6 +78,7 @@ const MenuIcon = forwardRef<MenuIconHandle, MenuIconProps>(
         {...props}
       >
         <svg
+          aria-hidden="true"
           fill="none"
           height={size}
           stroke="currentColor"

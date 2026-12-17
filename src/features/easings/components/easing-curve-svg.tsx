@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import type { CubicBezierPoints } from "../lib/types";
 
 interface EasingCurveSvgProps {
@@ -32,9 +32,12 @@ function useAnimationKey(
   useEffect(() => {
     if (!enabled || duration <= 0) return;
 
-    const timer = setInterval(() => {
-      setKey((previous) => previous + 1);
-    }, (duration + pauseDuration) * 1000);
+    const timer = setInterval(
+      () => {
+        setKey((previous) => previous + 1);
+      },
+      (duration + pauseDuration) * 1000,
+    );
 
     return () => clearInterval(timer);
   }, [duration, pauseDuration, enabled]);
@@ -56,11 +59,7 @@ export function EasingCurveSvg({
   autoPlay = true,
 }: EasingCurveSvgProps) {
   const plotSize = width - 2 * padding;
-  const key = useAnimationKey(
-    duration,
-    Math.max(0, pauseDuration),
-    autoPlay,
-  );
+  const key = useAnimationKey(duration, Math.max(0, pauseDuration), autoPlay);
 
   const animationDirection =
     direction ?? (key % 2 === 0 ? "normal" : "reverse");

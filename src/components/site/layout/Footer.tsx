@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { type ReactNode, useEffect, useState } from "react";
 
 const GITHUB_URL = "https://github.com/FadyEmad01/Fixel-UI-v2";
 
@@ -126,12 +126,7 @@ function FooterContactBar() {
 
       <FooterInfoGroup label="Socials">
         {SOCIAL_LINKS.map((item) => (
-          <FooterLink
-            key={item.href}
-            href={item.href}
-            external
-            arrow={false}
-          >
+          <FooterLink key={item.href} href={item.href} external arrow={false}>
             {item.label}
           </FooterLink>
         ))}
@@ -149,9 +144,7 @@ function FooterBrandMark() {
       <div className="flex w-full items-end justify-between whitespace-nowrap font-archivo text-[clamp(5rem,35vw,14rem)] font-semibold leading-[0.76] tracking-[-0.085em] text-white/[0.045] sm:text-[clamp(7rem,26vw,24rem)]">
         <span className="-ml-[0.075em] inline-block">Fixel</span>
 
-        <span className="hidden sm:inline-block">
-          UI
-        </span>
+        <span className="hidden sm:inline-block">UI</span>
       </div>
     </div>
   );

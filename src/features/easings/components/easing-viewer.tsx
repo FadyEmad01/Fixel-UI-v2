@@ -40,7 +40,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useHighlightedCode } from "@/hooks/use-highlighted-code";
 import { cn } from "@/lib/utils";
-import type { Easing } from "../lib/types";
 import {
   cssEaseCode,
   cubicBezierString,
@@ -48,20 +47,13 @@ import {
   motionEaseCode,
   rawEaseCode,
 } from "../lib/codegen";
+import type { Easing } from "../lib/types";
 import { EasingCurveSvg } from "./easing-curve-svg";
 
 const DOT_WINDOW = 7;
 
 type Points = [number, number, number, number];
 type EaseFilter = "all" | "in" | "out" | "in-out";
-
-const navLinks = [
-  { title: "Home", href: "/" },
-  { title: "Projects", href: "/#project" },
-  { title: "Showcase", href: "/showcase" },
-  { title: "About", href: "/about" },
-  { title: "Contact", href: "/contact" },
-];
 
 function inferDirection(points: Points): EaseFilter {
   const [x1, y1, x2, y2] = points;
@@ -161,7 +153,6 @@ function NavbarPreview({
 }) {
   const canvasRef = React.useRef<HTMLDivElement>(null);
   const [size, setSize] = React.useState({ width: 520, height: 320 });
-  const [activeLink, setActiveLink] = React.useState("Home");
 
   React.useEffect(() => {
     const node = canvasRef.current;
@@ -208,27 +199,6 @@ function NavbarPreview({
       closed: { opacity: 0, transition: { duration: 0.2 * scale } },
     }),
     [scale],
-  );
-
-  const linkVariants = React.useMemo<Variants>(
-    () => ({
-      open: (i: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: {
-          delay: (0.4 + i * 0.1) * scale,
-          duration: 0.5 * scale,
-          ease: points,
-          type: "tween",
-        },
-      }),
-      closed: {
-        opacity: 0,
-        y: 20,
-        transition: { duration: 0.3 * scale, ease: points, type: "tween" },
-      },
-    }),
-    [points, scale],
   );
 
   return (
@@ -281,9 +251,7 @@ function NavbarPreview({
         className="absolute bottom-5 left-1/2 z-10 flex flex-col overflow-hidden rounded-lg border border-black/5 bg-neutral-200/80 py-1.5 pl-3 pr-2 text-sm font-medium text-black shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-xl"
       >
         <div className="flex h-7 w-full shrink-0 items-center justify-between gap-x-4">
-          <span className="cursor-default whitespace-nowrap">
-            Menu
-          </span>
+          <span className="cursor-default whitespace-nowrap">Menu</span>
           <button
             type="button"
             onClick={onOpen}
@@ -293,7 +261,11 @@ function NavbarPreview({
             aria-label={isOpen ? "Preview menu is open" : "Open preview menu"}
             className="flex size-7 cursor-pointer items-center justify-center rounded-md outline-none transition-colors hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-orange-500 disabled:cursor-default disabled:hover:bg-transparent"
           >
-            <PreviewMenuIcon open={isOpen} points={points} duration={duration} />
+            <PreviewMenuIcon
+              open={isOpen}
+              points={points}
+              duration={duration}
+            />
           </button>
         </div>
 
@@ -306,68 +278,7 @@ function NavbarPreview({
           <div
             id="navbar-preview-links"
             className="mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {/* <div className="flex flex-col gap-2">
-              {navLinks.map((link, i) => (
-                <motion.div key={link.title} custom={i} variants={linkVariants}>
-                  <a
-                    href={link.href}
-                    tabIndex={isOpen ? 0 : -1}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      setActiveLink(link.title);
-                      onToggle();
-                    }}
-                    className="group flex items-center justify-between text-[clamp(1.35rem,4vh,2rem)] font-normal leading-none tracking-[-0.04em] text-black transition-colors duration-300 hover:text-black/50"
-                  >
-                    <span>{link.title}</span>
-                    <span className="text-[10px] font-medium tracking-normal text-neutral-500">
-                      {activeLink === link.title}
-                    </span>
-                  </a>
-                </motion.div>
-              ))}
-            </div> */}
-
-            {/* <motion.div
-              variants={linkVariants}
-              custom={navLinks.length}
-              className="mt-auto flex shrink-0 flex-wrap items-end justify-between gap-3 border-t border-black/10 pt-3"
-            >
-              <div className="flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-[0.18em] text-black/50">
-                  Get in touch
-                </span>
-                <a
-                  href="mailto:fadyemad933@gmail.com"
-                  tabIndex={isOpen ? 0 : -1}
-                  className="text-xs hover:text-black/50"
-                >
-                  fadyemad933@gmail.com
-                </a>
-              </div>
-              <div className="flex gap-3 text-xs">
-                <a
-                  href="https://www.linkedin.com/in/fady-emad-sabry"
-                  target="_blank"
-                  rel="noreferrer"
-                  tabIndex={isOpen ? 0 : -1}
-                  className="hover:text-black/50"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://github.com/FadyEmad01"
-                  target="_blank"
-                  rel="noreferrer"
-                  tabIndex={isOpen ? 0 : -1}
-                  className="hover:text-black/50"
-                >
-                  GitHub
-                </a>
-              </div>
-            </motion.div> */}
-          </div>
+          ></div>
         </motion.div>
       </motion.div>
     </div>
@@ -432,6 +343,7 @@ export function EasingViewer({
     setReplayKey((key) => key + 1);
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: replay whenever the easing or duration changes
   React.useEffect(() => {
     handleReplay();
   }, [currentEasing.slug, duration, handleReplay]);
@@ -591,7 +503,9 @@ export function EasingViewer({
                     <span className="truncate font-archivo font-medium text-foreground">
                       {graphEasing.name}
                     </span>
-                    <span className="font-mono text-muted-foreground">t → v</span>
+                    <span className="font-mono text-muted-foreground">
+                      t → v
+                    </span>
                   </div>
                   <div className="flex h-[300px] items-center justify-center">
                     <EasingCurveSvg
@@ -685,10 +599,15 @@ export function EasingViewer({
                   <CodeBlockCopyButton value={activeCode} />
                 </div>
                 {codeTabs.map((tab) => (
-                  <TabsContent key={tab.value} value={tab.value} className="mt-3">
+                  <TabsContent
+                    key={tab.value}
+                    value={tab.value}
+                    className="mt-3"
+                  >
                     <CodeBlock className="border-none bg-my-bg">
                       <CodeBlockContent wrap className="p-3">
                         {codeLines[tab.value].map((line, index) => (
+                          // biome-ignore lint/suspicious/noArrayIndexKey: static lines with no stable id
                           <CodeBlockLine key={index}>{line}</CodeBlockLine>
                         ))}
                       </CodeBlockContent>

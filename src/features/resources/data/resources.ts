@@ -242,11 +242,11 @@ export const resources: ResourceSeed[] = [
   },
   {
     url: "https://uploadcn.dev/",
-    categories: ["UI Components",],
+    categories: ["UI Components"],
   },
   {
     url: "https://www.beautifului.dev/",
-    categories: ["UI Components", "Animation" ,"AI & Agents"],
+    categories: ["UI Components", "Animation", "AI & Agents"],
   },
   {
     url: "https://sakuga-vfx.vercel.app/gallery/",
@@ -376,23 +376,43 @@ export const resources: ResourceSeed[] = [
   },
   {
     url: "https://www.holo.spot/",
-    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+    categories: [
+      "Design Inspiration",
+      "Interaction Design",
+      "Graphics & Rendering",
+    ],
   },
   {
     url: "https://ui-feed.dev/",
-    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+    categories: [
+      "Design Inspiration",
+      "Interaction Design",
+      "Graphics & Rendering",
+    ],
   },
   {
     url: "https://doppio.design/",
-    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+    categories: [
+      "Design Inspiration",
+      "Interaction Design",
+      "Graphics & Rendering",
+    ],
   },
   {
     url: "https://murmur.krispuckett.com/",
-    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+    categories: [
+      "Design Inspiration",
+      "Interaction Design",
+      "Graphics & Rendering",
+    ],
   },
   {
     url: "https://hazeglow.dev/",
-    categories: ["Design Inspiration", "Interaction Design", "Graphics & Rendering"],
+    categories: [
+      "Design Inspiration",
+      "Interaction Design",
+      "Graphics & Rendering",
+    ],
   },
   {
     url: "https://liquidglassdesign.com/",
