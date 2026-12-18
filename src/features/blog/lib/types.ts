@@ -27,7 +27,7 @@ export interface PostMeta {
   href: string;
   /** Optional hero video (`frontmatter: video:`), played in place of the poster. */
   video?: string;
-  /** Optional hero poster image (`frontmatter: poster:`); defaults to the site OG image. */
+  /** Optional hero poster image (`frontmatter: poster:`). */
   poster?: string;
 }
 

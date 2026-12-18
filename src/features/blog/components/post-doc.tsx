@@ -126,7 +126,7 @@ export function PostDoc({
         description={post.description}
         author={post.author ? { name: post.author } : null}
         videoSrc={post.video}
-        posterSrc={post.poster ?? "/og-image.png"}
+        posterSrc={post.poster}
         actions={
           <PostActions
             markdown={postMarkdown(post)}

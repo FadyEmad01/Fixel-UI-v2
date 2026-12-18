@@ -87,9 +87,6 @@ fires, the space is paid for **twice**: the gutter keeps its reservation, and
 `react-remove-scroll` adds another ~15px of `margin-right` on top. The content
 column narrows by the scrollbar width a second time — that is the jump.
 
-![Two pages: the scrollbar gutter already reserves space, then an extra injected strip pushes the content again](/images/double-compensation.png)
-
-```svg
 <svg viewBox="0 0 640 235" role="img" aria-label="Diagram: the content column ends at the dashed line. Before the modal the gutter reserves space; with the bug an injected margin squeezes the content 15 pixels further left; with the fix the content reaches the line again." className="my-7 h-auto w-full">
   <g className="text-muted-foreground" fill="currentColor" fontFamily="inherit">
     <text x="4" y="50" fontSize="12">Before the modal</text>
@@ -123,7 +120,6 @@ column narrows by the scrollbar width a second time — that is the jump.
     <text x="318" y="226">scrollbar-gutter: stable</text>
   </g>
 </svg>
-```
 
 On overlay-scrollbar systems (macOS by default) the measured gap is `0px`, so
 the bug never shows. On classic scrollbars — most Windows and Linux setups —

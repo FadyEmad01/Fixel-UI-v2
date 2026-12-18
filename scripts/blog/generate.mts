@@ -37,6 +37,7 @@ type PostEntry = {
   date: string;
   tags: string[];
   author: string | null;
+  poster?: string;
   headings: TocHeading[];
   readingMinutes: number;
   /** The post without its frontmatter block, for `/md` and "Copy page". */
@@ -184,6 +185,7 @@ for (const file of files) {
     date,
     tags,
     author: typeof data.author === "string" ? data.author : null,
+    poster: typeof data.poster === "string" ? data.poster : undefined,
     headings: extractHeadings(body),
     readingMinutes: readingMinutes(body),
     body: body.trim(),

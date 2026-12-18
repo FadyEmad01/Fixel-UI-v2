@@ -5,10 +5,15 @@ import {
   type BlogSearchParams,
 } from "@/features/blog/components/blog-page";
 
+const title = "Blog";
+const description =
+  "Notes on the design and the build — written in Markdown, shipped from git.";
+
 export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Notes on the design and the build — written in Markdown, shipped from git.",
+  title,
+  description,
+  openGraph: { title, description, url: "/blog", type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
 export default function Page({
