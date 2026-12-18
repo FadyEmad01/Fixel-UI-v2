@@ -6,13 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   Popover,
+  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
@@ -51,81 +46,50 @@ export function PostActions({
   }
 
   return (
-    <div className="flex shrink-0 items-center">
-      <div className="hidden items-center md:flex">
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={copyPage}
-          className="h-8 gap-1.5 rounded-r-none md:h-7"
-        >
-          {copied ? (
-            <Check className="size-3.5 text-green-600" aria-hidden="true" />
-          ) : (
-            <Copy className="size-3.5" aria-hidden="true" />
-          )}
-          {copied ? "Copied" : "Copy Page"}
-        </Button>
-        <Separator orientation="vertical" className="z-10 -mx-px h-7" />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="secondary"
-              size="icon-sm"
-              aria-label="More post actions"
-              className="h-8 rounded-l-none md:h-7"
-            >
-              <ChevronDown className="size-3.5" aria-hidden="true" />
-            </Button>
-          </DropdownMenuTrigger>
-
-          <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuItem asChild>
-              <Link href={markdownHref}>
-                <FileText aria-hidden="true" />
-                View as Markdown
-              </Link>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-
-      <div className="flex items-center md:hidden">
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={copyPage}
-          className="h-8 gap-1.5 rounded-r-none"
-        >
-          {copied ? (
-            <Check className="size-3.5 text-green-600" aria-hidden="true" />
-          ) : (
-            <Copy className="size-3.5" aria-hidden="true" />
-          )}
-          {copied ? "Copied" : "Copy Page"}
-        </Button>
-        <Separator orientation="vertical" className="z-10 -mx-px h-4" />
-        <Popover>
+    <Popover>
+      <PopoverAnchor asChild>
+        <div className="flex min-w-44 items-center xl:min-w-0">
+          <Button
+            onClick={copyPage}
+            className="h-11 min-w-0 flex-1 gap-1.5 rounded-full rounded-r-none bg-my-secondary text-white hover:bg-my-secondary/85"
+          >
+            {copied ? (
+              <Check className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Copy className="size-3.5" aria-hidden="true" />
+            )}
+            {copied ? "Copied" : "Copy Page"}
+          </Button>
+          <Separator orientation="vertical" className="bg-my-secondary/85" />
           <PopoverTrigger asChild>
             <Button
-              variant="secondary"
               size="icon-sm"
               aria-label="More post actions"
-              className="h-8 rounded-l-none"
+              className="size-11 rounded-full rounded-l-none bg-my-secondary text-white hover:bg-my-secondary/85"
             >
               <ChevronDown className="size-3.5" aria-hidden="true" />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-56 gap-1">
-            <Button asChild variant="ghost" className="w-full justify-start">
-              <Link href={markdownHref}>
-                <FileText aria-hidden="true" />
-                View as Markdown
-              </Link>
-            </Button>
-          </PopoverContent>
-        </Popover>
-      </div>
-    </div>
+        </div>
+      </PopoverAnchor>
+      <PopoverContent
+        aria-label="Post actions"
+        side="bottom"
+        sideOffset={8}
+        align="start"
+        className="w-(--radix-popover-trigger-width) max-w-(--radix-popover-content-available-width) rounded-full bg-my-primary/70 p-1 text-foreground backdrop-blur-[20px] motion-reduce:animate-none! dark:bg-muted/80"
+      >
+        <Button
+          asChild
+          variant="ghost"
+          className="w-full justify-start rounded-full"
+        >
+          <Link href={markdownHref}>
+            <FileText aria-hidden="true" />
+            View as Markdown
+          </Link>
+        </Button>
+      </PopoverContent>
+    </Popover>
   );
 }

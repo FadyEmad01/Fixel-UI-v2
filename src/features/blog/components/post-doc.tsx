@@ -47,6 +47,7 @@ export function PostDoc({
   next?: PostMeta;
 }) {
   const Doc = docs[post.slug];
+  const publishedAt = formatLongDate(post.date);
   const toc = post.headings.map((heading) => ({
     label: heading.label,
     href: `#${heading.id}`,
@@ -66,6 +67,7 @@ export function PostDoc({
         <h2
           {...props}
           id={id ?? props.id}
+          tabIndex={-1}
           className="scroll-mt-24 text-xl font-medium mb-4 mt-12"
         />
       );
@@ -76,6 +78,7 @@ export function PostDoc({
         <h3
           {...props}
           id={id ?? props.id}
+          tabIndex={-1}
           className="scroll-mt-24 text-lg font-medium mb-3 mt-8"
         />
       );
@@ -114,10 +117,16 @@ export function PostDoc({
       leftSidebar={<TableOfContents items={toc} />}
       rightSidebar={
         <MethodsSidebar
-          publishedAt={formatLongDate(post.date)}
+          publishedAt={publishedAt}
           author={post.author}
           category={post.tags[0] ?? "Blog"}
           tags={post.tags}
+          actions={
+            <PostActions
+              markdown={postMarkdown(post)}
+              markdownHref={postMarkdownHref(post.slug)}
+            />
+          }
         />
       }
     >
@@ -125,14 +134,10 @@ export function PostDoc({
         title={post.title}
         description={post.description}
         author={post.author ? { name: post.author } : null}
+        publishedAt={publishedAt}
+        tags={post.tags}
         videoSrc={post.video}
         posterSrc={post.poster}
-        actions={
-          <PostActions
-            markdown={postMarkdown(post)}
-            markdownHref={postMarkdownHref(post.slug)}
-          />
-        }
       />
 
       {Doc ? <Doc components={components} /> : null}

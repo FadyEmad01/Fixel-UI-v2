@@ -1,8 +1,25 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useInView } from "motion/react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type MouseEvent,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { LineNav } from "@/components/ui/line-nav";
+import styles from "./toc-panel.module.css";
+
+const tocSurface =
+  "rounded-lg bg-my-primary/70 text-foreground backdrop-blur-[20px] dark:bg-muted/80";
 
 // -----------------------------------------------------------------------------
 // Reusable layout components
@@ -21,13 +38,13 @@ export function PageLayout({
 }: PageLayoutProps) {
   return (
     <div className="min-h-screen">
-      {/* Main Grid: 15px gutter, 25px outer margin */}
-      <div className="flex flex-col lg:flex-row gap-[15px] px-[25px] pb-10 max-w-[1600px] mx-auto">
-        {leftSidebar}
-        <main className="flex-1 lg:max-w-[610px] mx-auto w-full mt-[150px]">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-[15px] px-4 pt-20 pb-10 sm:px-[25px] lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:pt-0 xl:grid-cols-[250px_minmax(0,1fr)_250px]">
+        {rightSidebar}
+        <main className="mx-auto w-full min-w-0 max-w-[610px] lg:col-start-2 xl:row-start-1 xl:mt-[150px]">
           {children}
         </main>
-        {rightSidebar}
+        {/* Last in mobile flow so bottom sticky stops at the end of the post. */}
+        {leftSidebar}
       </div>
     </div>
   );
@@ -44,12 +61,16 @@ type NavigationItem = {
  * takes over once the document bottom is reached (the final heading may never
  * cross the threshold itself).
  */
-function useActiveAnchor(items: NavigationItem[]): string | undefined {
+function useActiveAnchor(
+  items: NavigationItem[],
+  progress: RefObject<SVGCircleElement | null>,
+): string | undefined {
   const [active, setActive] = useState<string | undefined>(items[0]?.href);
   const key = items.map((item) => item.href).join("|");
 
   useEffect(() => {
     const hrefs = key.split("|").filter(Boolean);
+    const article = document.querySelector("main");
     let frame = 0;
 
     function update() {
@@ -75,6 +96,16 @@ function useActiveAnchor(items: NavigationItem[]): string | undefined {
           current = hrefs[hrefs.length - 1];
         }
 
+        if (article && progress.current) {
+          const end = article.getBoundingClientRect().bottom + window.scrollY;
+          const distance = Math.max(1, end - window.innerHeight);
+          const fraction = Math.max(0, Math.min(1, window.scrollY / distance));
+          progress.current.setAttribute(
+            "stroke-dashoffset",
+            String(1 - fraction),
+          );
+        }
+
         setActive(current);
       });
     }
@@ -88,19 +119,118 @@ function useActiveAnchor(items: NavigationItem[]): string | undefined {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [key]);
+  }, [key, progress]);
 
   return active;
 }
 
 export function TableOfContents({ items }: { items: NavigationItem[] }) {
-  const activeHref = useActiveAnchor(items);
+  const progressRef = useRef<SVGCircleElement>(null);
+  const activeHref = useActiveAnchor(items, progressRef);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const activeLabel = items.find((item) => item.href === activeHref)?.label;
+
+  function jump(
+    href: string,
+    event: MouseEvent<HTMLAnchorElement>,
+    collapse = false,
+  ) {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    window.history.replaceState(null, "", href);
+    if (collapse) setOpen(false);
+    requestAnimationFrame(() => {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+        block: "start",
+      });
+    });
+  }
+
+  if (!items.length) return null;
 
   return (
-    <aside className="hidden lg:block w-[250px] shrink-0">
+    <aside className="sticky bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 w-full max-w-[360px] min-w-0 self-center lg:static lg:z-auto lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-stretch xl:row-span-1">
+      <Collapsible
+        open={open}
+        onOpenChange={setOpen}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !open) return;
+          event.stopPropagation();
+          setOpen(false);
+          triggerRef.current?.focus();
+        }}
+        className="relative lg:hidden"
+      >
+        <CollapsibleTrigger
+          ref={triggerRef}
+          className={`${tocSurface} group flex min-h-11 w-full items-center gap-3 px-3 py-1.5 text-left text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-6 shrink-0"
+            fill="none"
+            strokeWidth="2"
+          >
+            <circle cx="12" cy="12" r="9" className="stroke-foreground/20" />
+            <circle
+              ref={progressRef}
+              cx="12"
+              cy="12"
+              r="9"
+              transform="rotate(-90 12 12)"
+              className="stroke-my-secondary"
+              pathLength="1"
+              strokeDasharray="1 1"
+              strokeDashoffset="1"
+            />
+          </svg>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="text-xs text-muted-foreground">On this page</span>
+            <span className="truncate">{activeLabel}</span>
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className="size-4 shrink-0 rotate-180 group-data-[state=open]:rotate-0"
+          />
+        </CollapsibleTrigger>
+        <CollapsibleContent
+          inert={!open}
+          className={`${tocSurface} ${styles.panel} absolute inset-x-0 bottom-full mb-2 max-h-[50dvh] overflow-y-auto overscroll-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+        >
+          <nav aria-label="On this page">
+            {items.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={item.href === activeHref ? "location" : undefined}
+                onClick={(event) => jump(item.href, event, true)}
+                className="flex min-h-11 items-center rounded-lg px-2 py-2 text-sm text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus-visible:outline-none aria-[current=location]:bg-muted aria-[current=location]:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </CollapsibleContent>
+      </Collapsible>
       {/* Centered in the viewport while stuck, instead of bottom-aligned
           against a calc() height. */}
-      <div className="sticky top-0 flex h-screen flex-col gap-6 justify-center">
+      <div className="sticky top-0 hidden h-screen flex-col justify-center gap-6 lg:flex">
         {/* Line Nav (shadcn registry, chanhdai) replaces the plain TOC list.
             The scroll spy keeps its active marker synced with the article. */}
         <LineNav
@@ -110,26 +240,7 @@ export function TableOfContents({ items }: { items: NavigationItem[] }) {
           }))}
           activeHref={activeHref}
           scrollActiveIntoView={false}
-          onItemClick={(item, event) => {
-            // Modified clicks (⌘/Ctrl/…) keep the browser's open-in-new-tab.
-            if (
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey ||
-              event.button !== 0
-            ) {
-              return;
-            }
-
-            const target = document.getElementById(item.href.slice(1));
-            if (!target) return;
-
-            event.preventDefault();
-            // Patched by the App Router: updates the hash without a navigation.
-            window.history.replaceState(null, "", item.href);
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
+          onItemClick={(item, event) => jump(item.href, event)}
         />
       </div>
     </aside>
@@ -147,18 +258,20 @@ type HeroSectionProps = {
   title: string;
   description: string;
   author?: DocAuthor;
+  publishedAt: string;
+  tags: string[];
   videoSrc?: string;
   posterSrc?: string;
-  actions?: ReactNode;
 };
 
 export function HeroSection({
   title,
   description,
   author,
+  publishedAt,
+  tags,
   videoSrc,
   posterSrc,
-  actions,
 }: HeroSectionProps) {
   const textRef = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(textRef, {
@@ -168,64 +281,82 @@ export function HeroSection({
 
   return (
     <section className="relative flex flex-col gap-4 mb-12">
-      <div className="flex items-center justify-between gap-4">
-        <h1
-          ref={textRef}
-          className={`leading-[1.15] font-heading text-3xl lg:text-4xl font-medium tracking-tight chroma-text chroma-text-animate ${
-            isInView ? "chroma-text-animate-once" : ""
-          }`}
-        >
-          {title}
-        </h1>
+      <h1
+        ref={textRef}
+        className={`leading-[1.15] font-heading text-3xl lg:text-4xl font-medium tracking-tight chroma-text chroma-text-animate ${
+          isInView ? "chroma-text-animate-once" : ""
+        }`}
+      >
+        {title}
+      </h1>
 
-        {actions ? <div className="shrink-0">{actions}</div> : null}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <p className="text-[#999] text-sm md:text-base max-w-md">
+      <div className="flex flex-col gap-2 xl:gap-1">
+        <p className="order-last text-sm text-[#999] md:text-base xl:order-none">
           {description}
         </p>
-        {author ? (
-          <p className="text-xs text-muted-foreground">
-            by{" "}
-            {author.url ? (
-              <a
-                href={author.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-my-secondary underline-offset-2 hover:underline"
+        <p className={`flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground${author ? "" : " xl:hidden"}`}>
+          {author ? (
+            <span>
+              by{" "}
+              {author.url ? (
+                <a
+                  href={author.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-my-secondary underline-offset-2 hover:underline"
+                >
+                  {author.name}
+                </a>
+              ) : (
+                <span className="font-medium text-my-secondary">
+                  {author.name}
+                </span>
+              )}
+            </span>
+          ) : null}
+          {author ? (
+            <span aria-hidden="true" className="xl:hidden">
+              ·
+            </span>
+          ) : null}
+          <span className="xl:hidden">{publishedAt}</span>
+        </p>
+        {tags.length ? (
+          <ul className="flex flex-wrap gap-1 xl:hidden" aria-label="Tags">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground"
               >
-                {author.name}
-              </a>
-            ) : (
-              <span className="font-medium text-my-secondary">
-                {author.name}
-              </span>
-            )}
-          </p>
+                {tag}
+              </li>
+            ))}
+          </ul>
         ) : null}
       </div>
 
-      <div className="h-full w-full p-2 rounded-2xl bg-my-primary/70">
-        {videoSrc ? (
-          <video
-            src={videoSrc}
-            aria-label="preview"
-            muted
-            loop
-            playsInline
-            autoPlay
-            className="h-full w-full rounded-lg aspect-video"
-          />
-        ) : posterSrc ? (
-          // biome-ignore lint/performance/noImgElement: component media is a static asset, not an optimizable remote image.
-          <img
-            src={posterSrc}
-            alt=""
-            className="h-full w-full rounded-lg aspect-video object-cover"
-          />
-        ) : null}
-      </div>
+      {videoSrc || posterSrc ? (
+        <div className="h-full w-full p-2 rounded-2xl bg-my-primary/70">
+          {videoSrc ? (
+            <video
+              src={videoSrc}
+              aria-label="preview"
+              muted
+              loop
+              playsInline
+              autoPlay
+              className="h-full w-full rounded-lg aspect-video"
+            />
+          ) : (
+            // biome-ignore lint/performance/noImgElement: component media is a static asset, not an optimizable remote image.
+            <img
+              src={posterSrc}
+              alt=""
+              className="h-full w-full rounded-lg aspect-video object-cover"
+            />
+          )}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -239,70 +370,56 @@ export function MethodsSidebar({
   author,
   category,
   tags,
+  actions,
 }: {
   publishedAt: string;
   author?: string | null;
   category: string;
   tags: string[];
+  actions?: ReactNode;
 }) {
   return (
-    <aside className="hidden xl:flex w-[250px] shrink-0 flex-col justify-start">
-      {/* top (150px) + bottom gap (20px) = fits exactly inside the viewport */}
-      <div className="sticky top-[150px] flex flex-col h-[calc(100vh-170px)]">
-        <div
-          id="Resource-details"
-          className="flex justify-between items-center mb-3 shrink-0"
-        >
-          <span className="text-sm">Resource details</span>
-        </div>
-
-        {/* flex-1 + min-h-0: takes all leftover space and can shrink/scroll */}
-        <div className="flex-1 min-h-0 overflow-y-auto pr-2 custom-scrollbar">
-          <div className="border-b-2 border-primary/15 pb-4 mb-4">
-            {/* Resource information date */}
+    <aside
+      aria-label="Post details and actions"
+      className="mx-auto w-full max-w-[610px] lg:col-start-2 lg:row-start-1 lg:mt-[150px] xl:col-start-3 xl:mt-0"
+    >
+      <div className="flex flex-col xl:sticky xl:top-[150px] xl:h-[calc(100dvh-170px)]">
+        <p className="mb-3 hidden shrink-0 text-sm xl:block">Resource details</p>
+        <div className="hidden min-h-0 flex-1 overflow-y-auto pr-2 custom-scrollbar xl:block">
+          <dl className="mb-4 border-b-2 border-primary/15 pb-4 text-xs text-muted-foreground">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] text-muted-foreground">
-                Published
-              </span>
-              <span className="text-[12px] text-muted-foreground font-medium">
-                {publishedAt}
-              </span>
+              <dt>Published</dt>
+              <dd className="font-medium">{publishedAt}</dd>
             </div>
-            {/* the post's author, when one is authored */}
             {author ? (
               <div className="flex items-center justify-between">
-                <span className="text-[12px] text-muted-foreground">
-                  Author
-                </span>
-                <span className="text-[12px] text-muted-foreground font-medium">
-                  {author}
-                </span>
+                <dt>Author</dt>
+                <dd className="font-medium">{author}</dd>
               </div>
             ) : null}
-            {/* the type of the resource like UI / Component / block / etc */}
             <div className="flex items-center justify-between">
-              <span className="text-[12px] text-muted-foreground">
-                Category
-              </span>
-              <span className="text-[12px] text-muted-foreground font-medium">
-                {category}
-              </span>
+              <dt>Category</dt>
+              <dd className="font-medium">{category}</dd>
             </div>
-          </div>
-          {/* component tags */}
-          <div>
-            <div className="flex flex-wrap gap-1 mt-2">
+          </dl>
+          {tags.length ? (
+            <ul className="mt-2 flex flex-wrap gap-1" aria-label="Tags">
               {tags.map((tag) => (
-                <span
+                <li
                   key={tag}
-                  className="rounded-sm bg-muted text-muted-foreground px-1.5 py-0.5 text-[12px] font-archivo font-medium capitalize text-muted-foreground"
+                  className="rounded-sm bg-muted px-1.5 py-0.5 font-archivo text-xs font-medium capitalize text-muted-foreground"
                 >
                   {tag}
-                </span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          ) : null}
         </div>
+        {actions ? (
+          <div className="ms-auto w-fit shrink-0 xl:mt-auto xl:w-full  xl:pt-4">
+            {actions}
+          </div>
+        ) : null}
       </div>
     </aside>
   );

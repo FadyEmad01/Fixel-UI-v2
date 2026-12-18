@@ -4,7 +4,6 @@ description: "Why Radix injects margin-right onto <body> the moment a dialog ope
 date: "2026-12-16"
 tags: "css, radix, performance"
 author: "Fady Emad"
-poster: "/blog/radix-double-compensation-layout-shift/layout-shift-regions.jpg"
 ---
 
 You know the feeling: the page is perfectly still, you open a modal, a drawer,
@@ -14,7 +13,17 @@ moved anything. It just… shifted.
 This is the **double-compensation layout shift**, and if you ship a shadcn/ui
 app on Tailwind v4, there is a good chance you have it right now.
 
-![A modal opening while the page behind it shifts, highlighted the way DevTools marks layout shifts](/blog/radix-double-compensation-layout-shift/layout-shift-regions.jpg)
+<figure className="my-7">
+  <img
+    src="/blog/radix-double-compensation-layout-shift/layout-shift-regions.jpg"
+    alt="Side-by-side comparison: opening the modal shifts the New product button without a stable scrollbar gutter, but leaves the button in place with one."
+    width={1228}
+    height={1536}
+    loading="lazy"
+    decoding="async"
+    className="block h-auto w-full rounded-xl border border-border/40"
+  />
+</figure>
 
 ## Catch it first: Layout Shift Regions in DevTools
 
